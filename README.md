@@ -12,7 +12,7 @@ $ source .venv/Scripts/Activate
 
 ## Copy already installed packages into requirements file
 ```sh
-py -m pip freeze > requirements.txt
+$ py -m pip freeze > requirements.txt
 ```
 
 ## Manual installation
@@ -22,7 +22,7 @@ $ py -m pip install pytest pytest-playwright pytest-html pytest-tagging
 
 ## Install packages from requirements file
 ```sh
-py -m pip install -r requirements.txt
+$ py -m pip install -r requirements.txt
 ```
 
 ## If browsers are not installed then install them
@@ -32,6 +32,22 @@ $ playwright install
 
 ## Run the tests
 ```sh
-py -m pytest -v --browser chromium --headed -q --tracing=on --video=on --html=reports/report.html --tags login_pom --slowmo 800
+$ py -m pytest tests/test_emin.py -v --browser chromium --headed -q --tracing=on --video=on --html=reports/report.html --slowmo 1500
 ```
 
+```sh
+$ py -m pytest tests/test_emin.py -v --browser webkit --headed -q --tracing=on --video=on --html=reports/report.html --slowmo 1500
+```
+
+```sh
+$ py -m pytest tests/test_emin.py -v --browser firefox --headed -q --tracing=on --video=on --html=reports/report.html --slowmo 1500
+```
+
+```sh
+$ py -m pytest tests/test_emin.py -v --browser-channel msedge --headed -q --tracing=on --video=on --html=reports/report.html --slowmo 1500
+```
+
+## Playwright Codegen
+```sh
+$ playwright codegen
+```

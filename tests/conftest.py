@@ -19,7 +19,7 @@ def context(browser, request):
     TC = f"{request.node.name}-{time.strftime('%Y-%m-%d_%H-%M-%S', time.localtime())}"
 
     context = browser.new_context(
-        viewport={"width": 1920, "height": 1080},
+        # viewport={"width": 844, "height": 1080},
         is_mobile=False,
         locale="en-US",
         java_script_enabled=True,
