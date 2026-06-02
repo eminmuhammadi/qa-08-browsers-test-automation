@@ -32,7 +32,7 @@ $ playwright install
 
 ## Run the tests
 ```sh
-$ py -m pytest tests/test_emin.py -v --browser chromium --headed -q --tracing=on --video=on --html=reports/report.html --slowmo 1500
+$ py -m pytest tests/test_login.py -v --browser chromium --headed -q --tracing=on --video=on --html=reports/report.html --slowmo 1500 --tags test_pom
 ```
 
 ```sh

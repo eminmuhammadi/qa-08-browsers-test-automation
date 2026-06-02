@@ -42,7 +42,7 @@ def page(context):
 
 @pytest.fixture(scope="function")
 def login_page(page):
-    login_page = LoginPage(page)
+    login_page = LoginPage(page) # POM - Page Object Model
     yield login_page
 
 
@@ -50,3 +50,10 @@ def login_page(page):
 def products_page(page):
     products_page = ProductsPage(page)
     yield products_page
+
+@pytest.fixture(scope="function")
+def standard_user_products_page(page):
+    login_page = LoginPage(page)
+    login_page.visit()
+    login_page.login("standard_user", "secret_sauce")
+    yield ProductsPage(page)

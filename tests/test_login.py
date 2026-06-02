@@ -25,20 +25,7 @@ def test_users_should_be_able_to_login(page, username, password):
 
 
 @pytest.mark.tags("login_pom")
-@pytest.mark.parametrize(
-    "username, password",
-    [
-        ("standard_user", "secret_sauce"),
-        # ("locked_out_user", "secret_sauce"),
-        ("problem_user", "secret_sauce"),
-        ("performance_glitch_user", "secret_sauce"),
-        ("error_user", "secret_sauce"),
-        ("visual_user", "secret_sauce"),
-    ],
-)
 def test_users_should_not_be_able_to_login_using_pom(
-    login_page, products_page, username, password
+    standard_user_products_page
 ):
-    login_page.visit()
-    login_page.login(username, password)
-    expect(products_page.title_heading).to_contain_text("Products")
+    expect(standard_user_products_page.title_heading).to_contain_text("Products")
